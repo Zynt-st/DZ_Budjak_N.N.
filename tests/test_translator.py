@@ -2,7 +2,7 @@
 
 import os
 import unittest
-import xml.etree.ElementTree as ET
+import xml.etree.ElementTree as element_tree
 
 from src.cli import read_source_file, translate_text
 from src.evaluator import evaluate_program
@@ -113,7 +113,7 @@ class XmlAndExamplesTests(unittest.TestCase):
     def test_xml_structure(self):
         """Выходной текст является валидным XML с нужными тегами."""
         xml_text = translate_text("var PORT 0x50;\n({ $[+ PORT 1], 0xFF })")
-        root = ET.fromstring(xml_text)
+        root = element_tree.fromstring(xml_text)
         self.assertEqual(root.tag, "config")
         const_el = root.find("const")
         self.assertEqual(const_el.attrib["name"], "PORT")
@@ -125,7 +125,7 @@ class XmlAndExamplesTests(unittest.TestCase):
         for fname in files:
             path = os.path.join(EXAMPLES_DIR, fname)
             xml_text = translate_text(read_source_file(path))
-            root = ET.fromstring(xml_text)
+            root = element_tree.fromstring(xml_text)
             self.assertEqual(root.tag, "config")
 
 
